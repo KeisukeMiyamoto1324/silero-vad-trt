@@ -7,7 +7,8 @@ from numpy.typing import NDArray
 
 from ..backend.engine import SAMPLE_RATE
 
-type AudioInput = str | PathLike[str] | NDArray[np.float32] | NDArray[np.float64] | NDArray[np.int16]
+type AudioArray = NDArray[np.float32] | NDArray[np.float64] | NDArray[np.int16]
+type AudioInput = str | PathLike[str] | AudioArray
 
 
 def load_audio(source: AudioInput, sample_rate: int | None) -> NDArray[np.float32]:

@@ -1,4 +1,5 @@
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pytest
@@ -20,7 +21,8 @@ def audio() -> NDArray[np.float32]:
 @pytest.mark.parametrize("block_frames", [1, 3, 256])
 def test_probabilities_match_official_frame_model(audio: NDArray[np.float32], block_frames: int) -> None:
     client = SileroVADClient(block_frames=block_frames)
-    result = client.audio.vad.create(file=audio, sample_rate=16000)
+    with patch.object(sf, "read", side_effect=AssertionError("Array inference attempted to read a file")):
+        result = client.audio.vad.create(audio=audio, sample_rate=16000)
     # ---------------------------------------------------------
     # Reference probabilities from Silero v6.3 frame ONNX.
     # ---------------------------------------------------------
@@ -65,7 +67,7 @@ def test_stereo_pcm_and_file_resampling(audio: NDArray[np.float32], tmp_path: Pa
     sf.write(path, stereo, 22050, subtype="PCM_16")
     vad = SileroVADClient().audio.vad
     file_result = vad.create(file=path)
-    array_result = vad.create(file=stereo, sample_rate=22050)
+    array_result = vad.create(audio=stereo, sample_rate=22050)
     np.testing.assert_array_equal(file_result.probabilities, array_result.probabilities)
     assert file_result.probabilities.size == 10
     mixed_results = vad.create_batch(files=[path, stereo], sample_rate=22050, workers=2)
@@ -86,4 +88,12 @@ def test_short_silence_limits_padding_and_last_segment_is_clipped() -> None:
 def test_invalid_array_rejected() -> None:
     vad = SileroVADClient().audio.vad
     with pytest.raises(ValueError, match="sample_rate"):
-        vad.create(file=np.zeros(512, dtype=np.float32))
+        vad.create(audio=np.zeros(512, dtype=np.float32))
+
+
+def test_create_requires_one_input(audio: NDArray[np.float32]) -> None:
+    vad = SileroVADClient().audio.vad
+    with pytest.raises(ValueError, match="exactly one"):
+        vad.create()
+    with pytest.raises(ValueError, match="exactly one"):
+        vad.create(file="speech.wav", audio=audio, sample_rate=16000)

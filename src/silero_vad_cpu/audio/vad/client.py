@@ -2,8 +2,10 @@ from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 
+import numpy as np
+
 from ...backend.engine import Engine
-from ..input import AudioInput, load_audio
+from ..input import AudioArray, AudioInput, load_audio
 from .segments import speech_segments
 from .types import AudioVADCreateResponse, SpeechOptions
 
@@ -15,13 +17,20 @@ class VADClient:
     def create(
         self,
         *,
-        file: AudioInput,
+        file: AudioInput | None = None,
+        audio: AudioArray | None = None,
         sample_rate: int | None = None,
         options: SpeechOptions = SpeechOptions(),
     ) -> AudioVADCreateResponse:
-        audio = load_audio(file, sample_rate)
-        probabilities = self._engine.probabilities(audio)
-        segments = speech_segments(probabilities, audio.size, options)
+        source = audio if audio is not None else file
+        if source is None or (audio is not None and file is not None):
+            raise ValueError("Pass exactly one of file or audio")
+        if audio is not None and not isinstance(audio, np.ndarray):
+            raise TypeError("audio must be a NumPy array")
+
+        samples = load_audio(source, sample_rate)
+        probabilities = self._engine.probabilities(samples)
+        segments = speech_segments(probabilities, samples.size, options)
         return AudioVADCreateResponse(segments, probabilities)
 
     def create_batch(

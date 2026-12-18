@@ -34,7 +34,15 @@ results = client.audio.vad.create_batch(
 
 Segment times are in seconds, and `result.probabilities` contains one speech probability per 32 ms frame. Batch results follow the input order. Reuse the client to keep the model session loaded.
 
-Pass `file=waveform, sample_rate=48000` to use an in-memory waveform. Arrays can be mono `(samples,)` or multichannel `(samples, channels)), with normalized `float32` or `float64` samples or `int16` PCM. The library averages channels and resamples to 16 kHz. In a batch, `sample_rate` applies to arrays and each file supplies its own rate.
+### In-memory audio
+
+Pass a NumPy array and its original sample rate to run inference directly on audio you have already loaded.
+
+```python
+result = client.audio.vad.create(audio=waveform, sample_rate=48000)
+```
+
+Arrays can be mono `(samples,)` or multichannel `(samples, channels)`, with normalized `float32` or `float64` samples or `int16` PCM. The library averages channels and resamples to 16 kHz as needed. To process several waveforms, pass them in `create_batch(files=[waveform_a, waveform_b], sample_rate=48000)`. In a mixed batch, each file supplies its own sample rate.
 
 ## Benchmarks
 
