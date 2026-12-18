@@ -5,25 +5,29 @@ build-backend = "hatchling.build"
 [project]
 name = "silero-vad-cpu"
 version = "0.1.0"
-description = "Fast local Silero VAD inference on CPU"
+description = "CPU voice activity detection with Silero VAD and ONNX Runtime"
 readme = "README.md"
 requires-python = ">=3.12"
 license-files = ["src/silero_vad_cpu/backend/models/LICENSE"]
 dependencies = [
-    "numpy>=2,<3",
-    "onnxruntime>=1.20,<2",
-    "soundfile>=0.13,<1",
-    "soxr>=0.5,<2",
+  "numpy>=2,<3",
+  "onnxruntime>=1.20,<2",
+  "soundfile>=0.13,<1",
+  "soxr>=0.5,<2",
 ]
 
 [project.optional-dependencies]
-dev = ["build", "onnx>=1.17,<2", "pytest>=8", "ruff", "pyright"]
+dev = ["pytest>=8", "ruff", "pyright", "build", "onnx>=1.17,<2"]
+
+[project.urls]
+Repository = "https://github.com/KeisukeMiyamoto1324/silero-vad-engine"
+Issues = "https://github.com/KeisukeMiyamoto1324/silero-vad-engine/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/silero_vad_cpu"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/benchmarks", "/examples", "/README.md", "/requirements.txt", "/pyproject.toml"]
+include = ["/src", "/tests", "/examples", "/benchmarks", "/README.md", "/pyproject.toml", "/requirements.txt"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
