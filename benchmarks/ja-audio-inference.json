@@ -1,0 +1,140 @@
+{
+  "cpu": "AMD Ryzen Threadripper PRO 9975WX 32-Cores",
+  "python": "3.12.16",
+  "onnxruntime": "1.32.0",
+  "numpy": "2.5.5",
+  "block_frames": 128,
+  "files": 128,
+  "audio_seconds": 118572.1510625,
+  "inference_seconds": {
+    "cpu": 23.6460102799756,
+    "frame": 166.4384429819911,
+    "sequence": 94.04733164497884
+  },
+  "max_absolute_probability_error": {
+    "frame": 0.0001818537712097168,
+    "sequence": 0.00018006563186645508
+  },
+  "files_with_different_segments": {
+    "frame": 0,
+    "sequence": 0
+  },
+  "shards": [
+    {
+      "cpu_core": 3,
+      "files": 30,
+      "audio_seconds": 29649.1676875,
+      "inference_seconds": {
+        "cpu": 5.807701561017893,
+        "frame": 42.200032754961285,
+        "sequence": 23.104257330967812
+      },
+      "inference_trials_seconds": {
+        "cpu": [
+          5.807701561017893
+        ],
+        "frame": [
+          42.200032754961285
+        ],
+        "sequence": [
+          23.104257330967812
+        ]
+      },
+      "max_absolute_probability_error": {
+        "frame": 5.081295967102051e-05,
+        "sequence": 5.1021575927734375e-05
+      },
+      "files_with_different_segments": {
+        "frame": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "cpu_core": 6,
+      "files": 32,
+      "audio_seconds": 29639.796625,
+      "inference_seconds": {
+        "cpu": 5.766401031956775,
+        "frame": 40.05629641702399,
+        "sequence": 22.95684081199579
+      },
+      "inference_trials_seconds": {
+        "cpu": [
+          5.766401031956775
+        ],
+        "frame": [
+          40.05629641702399
+        ],
+        "sequence": [
+          22.95684081199579
+        ]
+      },
+      "max_absolute_probability_error": {
+        "frame": 0.0001818537712097168,
+        "sequence": 0.00018006563186645508
+      },
+      "files_with_different_segments": {
+        "frame": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "cpu_core": 24,
+      "files": 33,
+      "audio_seconds": 29638.0949375,
+      "inference_seconds": {
+        "cpu": 6.0362136360490695,
+        "frame": 42.601175263975165,
+        "sequence": 24.11893884303572
+      },
+      "inference_trials_seconds": {
+        "cpu": [
+          6.0362136360490695
+        ],
+        "frame": [
+          42.601175263975165
+        ],
+        "sequence": [
+          24.11893884303572
+        ]
+      },
+      "max_absolute_probability_error": {
+        "frame": 5.221366882324219e-05,
+        "sequence": 5.251169204711914e-05
+      },
+      "files_with_different_segments": {
+        "frame": 0,
+        "sequence": 0
+      }
+    },
+    {
+      "cpu_core": 28,
+      "files": 33,
+      "audio_seconds": 29645.0918125,
+      "inference_seconds": {
+        "cpu": 6.035694050951861,
+        "frame": 41.580938546030666,
+        "sequence": 23.867294658979517
+      },
+      "inference_trials_seconds": {
+        "cpu": [
+          6.035694050951861
+        ],
+        "frame": [
+          41.580938546030666
+        ],
+        "sequence": [
+          23.867294658979517
+        ]
+      },
+      "max_absolute_probability_error": {
+        "frame": 3.266334533691406e-05,
+        "sequence": 3.1948089599609375e-05
+      },
+      "files_with_different_segments": {
+        "frame": 0,
+        "sequence": 0
+      }
+    }
+  ]
+}
