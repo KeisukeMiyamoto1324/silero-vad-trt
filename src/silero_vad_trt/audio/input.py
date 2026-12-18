@@ -5,7 +5,7 @@ import soundfile as sf
 import soxr
 from numpy.typing import NDArray
 
-from ..backend.engine import SAMPLE_RATE
+from ..backend.models import SAMPLE_RATE
 
 type AudioArray = NDArray[np.float32] | NDArray[np.float64] | NDArray[np.int16]
 type AudioInput = str | PathLike[str] | AudioArray

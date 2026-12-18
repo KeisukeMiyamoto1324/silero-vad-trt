@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from silero_vad_cpu import SileroVADClient
+from silero_vad_trt import SileroVADClient
 
 
 def main() -> None:
@@ -10,8 +10,8 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
 
-    client = SileroVADClient()
-    results = client.audio.vad.create_batch(files=args.files, workers=args.workers)
+    with SileroVADClient() as client:
+        results = client.audio.vad.create_batch(files=args.files, workers=args.workers)
     for file, result in zip(args.files, results, strict=True):
         print(file)
         for segment in result.segments:

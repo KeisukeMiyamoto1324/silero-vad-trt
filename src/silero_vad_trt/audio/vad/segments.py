@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 
-from ...backend.engine import FRAME_SAMPLES, SAMPLE_RATE
+from ...backend.models import FRAME_SAMPLES, SAMPLE_RATE
 from .types import SpeechOptions, SpeechSegment
 
 

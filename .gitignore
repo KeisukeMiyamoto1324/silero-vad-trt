@@ -14,6 +14,7 @@ __pycache__/
 .env.*
 !.env.example
 
-# Local audio and generated benchmark output
+# Local audio, generated benchmark output, and TensorRT plans
 /data/
 /outputs/
+*.plan
