@@ -1,37 +1,21 @@
 # Benchmarks
 
-Install the package from GitHub and run the benchmark from a checkout of this repository. Place your WAV recordings under `data/` or point `--data` at their directory.
+Install the package from GitHub and run the benchmark from a checkout. Place WAV recordings under `data/` or pass another directory with `--data`.
 
 ```bash
-python -m pip install "silero-vad-cpu @ git+https://github.com/KeisukeMiyamoto1324/silero-vad-engine.git"
-git clone https://github.com/KeisukeMiyamoto1324/silero-vad-engine.git
-cd silero-vad-engine
-python -m benchmarks.run --data data --reference frame sequence \
-  --workers 1 4 8 12 --trials 3 --output outputs/vad.json
+python -m pip install "silero-vad-trt @ git+https://github.com/KeisukeMiyamoto1324/silero-vad-engine.git"
+python -m benchmarks.run --data data --workers 12 --trials 3 --output outputs/vad.json
 ```
 
-The benchmark downloads the requested official models from GitHub and verifies their SHA-256 hashes. Pass `--reference-dir` to use local copies of `silero_vad.onnx` and `silero_vad_16k_sequence.onnx`. Pass `--batch-only` and omit `--reference` to measure end-to-end processing alone.
+Both timing modes include GPU transfers, TensorRT inference, and speech interval extraction. Array timing starts with decoded, 16 kHz mono NumPy waveforms. File timing also includes decoding and resampling when needed. Each mode runs one untimed warm-up before reporting the median.
 
-## Timing
+## Japanese audio
 
-Inference timing starts with decoded audio and ends at the frame probabilities. The published comparison measures four groups of recordings concurrently, one single-threaded inference process per CPU core, and adds the four elapsed inference times. All three backends process the same recordings. Real-time speedup is the total audio duration divided by that sum. [Inference results](ja-audio-inference.json)
+128 recordings totaling 32 h 56 min 12 s, measured on an RTX 5090 with TensorRT 11.5, 16 GPU lanes, 128 frames per block, and 12 file workers. [Full results](ja-audio-tensorrt-fp32.json)
 
-Batch timing covers file decoding through speech interval detection. The published results are the median of three runs per worker count with CPU affinity set to cores 8–19. Both measurements exclude model initialization and warm-up. [Batch results](ja-audio-batch.json)
+| Input | Median of 3 runs | Audio duration ÷ elapsed time |
+| --- | ---: | ---: |
+| NumPy arrays | 2.87 s | 41,324× |
+| WAV files | 3.25 s | 36,511× |
 
-| Workers | End-to-end time |
-| ---: | ---: |
-| 1 | 25.88 s |
-| 4 | 7.38 s |
-| 8 | 4.67 s |
-| 12 | 4.12 s |
-
-## CPU model
-
-The optimized model uses NumPy's real FFT for the frequency transform and ONNX Runtime matrix multiplication for the encoder convolutions. The default block size is 128 frames (4.096 s). Each block carries the waveform context and LSTM state into the next one. Use `--block-frames` to benchmark a different size.
-
-To regenerate the optimized graph from a local copy of the official v6.3 sequence model, install the development extra and run the exporter.
-
-```bash
-python -m pip install "silero-vad-cpu[dev] @ git+https://github.com/KeisukeMiyamoto1324/silero-vad-engine.git"
-python -m silero_vad_cpu.backend.export /path/to/silero_vad_16k_sequence.onnx ./silero_vad_16k_cpu.onnx
-```
+All 128 recordings produced the same speech intervals as the previous CPU implementation. The largest absolute probability difference was 0.000313.

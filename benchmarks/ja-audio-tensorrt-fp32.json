@@ -1,0 +1,28 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "tensorrt": "11.5.0.63",
+  "precision": "FP32",
+  "recordings": 128,
+  "audio_seconds": 118572.1510625,
+  "batch_size": 16,
+  "block_frames": 128,
+  "workers": 12,
+  "arrays": {
+    "seconds": [
+      2.869315629999619,
+      2.8796156239986885,
+      2.8665228509926237
+    ],
+    "median_seconds": 2.869315629999619,
+    "real_time_factor_speedup": 41324.19236935455
+  },
+  "files": {
+    "seconds": [
+      3.234217774006538,
+      3.2801175530039473,
+      3.2475956569978734
+    ],
+    "median_seconds": 3.2475956569978734,
+    "real_time_factor_speedup": 36510.74936222506
+  }
+}
